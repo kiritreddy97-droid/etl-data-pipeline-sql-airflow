@@ -167,6 +167,26 @@ Response:
 | IMPACT release notes | Trigger content updates | Recommended |
 | Teams / email | Notifications to content owner | Optional |
 
+### 4.10 Licensing: do staff need a premium Copilot license?
+
+**Short answer: no, not by design.** This is a bounded how-to assistant, so it does not need a per-user Microsoft 365 Copilot license for every staff member. Licensing rules and product names change often and differ for government clouds (GCC, GCC High), so every row below is **[CONFIRM]** with Microsoft and CYFD licensing before it goes in a budget.
+
+| Approach | Per-user premium license needed? | How it is paid |
+|---|---|---|
+| **Custom assistant** (this widget, our own API, a model such as Azure OpenAI) | **No.** Staff only sign in with their State account (SSO). | Usage-based cloud and model costs, plus build and maintenance |
+| **Copilot Studio agent** (published to a website, SharePoint or Teams) | **Generally no.** Staff chat with it without a Microsoft 365 Copilot license. | Tenant-level Copilot Studio capacity (prepaid pack or pay-as-you-go), used up per conversation |
+| **Agent inside Microsoft 365 Copilot / Copilot Chat** | Licensed users get included use. Unlicensed users can generally still use agents, billed by usage. | Per-user license and/or metered billing |
+| **Off-the-shelf vendor chatbot** | Depends on the vendor, often per seat or per usage | Vendor contract |
+
+**Why this matters for the budget:** a per-user premium license across a whole workforce is likely the most expensive path and is not needed for a Q&A assistant. Illustration only: at a list price of about $30 per user per month, 1,000 users would be about $360,000 per year. Check current pricing and any government pricing.
+
+**Questions for Microsoft and CYFD licensing**
+- Is CYFD in a commercial or government (GCC) Microsoft tenant, and are Copilot Studio and Azure OpenAI available there?
+- Which Microsoft 365 licenses do staff have today, including frontline (F-series) users?
+- Can Copilot Studio capacity be bought as a prepaid pack or pay-as-you-go, and how is a "conversation" counted?
+- If the assistant reads knowledge from SharePoint, does it use the user's own permissions? Prefer a content library readable by the assistant's service identity, so staff need no access to the source files.
+- Provider and contractor staff may not have State accounts. Decide whether they sign in as guest users (Entra B2B) or are out of pilot scope.
+
 ## 5. People and roles
 
 | Role | Responsibility | Time |
